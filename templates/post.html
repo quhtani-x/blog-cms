@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="post-full">
+  <h1>{{ post.title }}</h1>
+  <div class="meta">by {{ post.username }} · {{ post.created }}</div>
+  <div class="body">{{ post.body }}</div>
+
+  <!-- only the author sees the delete button -->
+  {% if session.user_id == post.author_id %}
+  <form method="post" action="{{ url_for('delete_post', pid=post.id) }}">
+    <button class="danger">delete post</button>
+  </form>
+  {% endif %}
+</article>
+
+<section class="comments">
+  <h3>comments ({{ comments|length }})</h3>
+  {% for c in comments %}
+  <div class="comment">
+    <strong>{{ c.name }}</strong> <span class="muted">{{ c.created }}</span>
+    <p>{{ c.body }}</p>
+  </div>
+  {% endfor %}
+
+  <!-- anyone can leave a comment -->
+  <form method="post" action="{{ url_for('comment', pid=post.id) }}" class="comment-form">
+    <input name="name" placeholder="your name" />
+    <textarea name="body" placeholder="say something..." required></textarea>
+    <button>post comment</button>
+  </form>
+</section>
+{% endblock %}

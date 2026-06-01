@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}my blog{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="{{ url_for('index') }}" class="brand">✍️ my blog</a>
+    <div>
+      {% if session.user_id %}
+        <a href="{{ url_for('new_post') }}">new post</a>
+        <span class="muted">{{ session.username }}</span>
+        <a href="{{ url_for('logout') }}">logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">login</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

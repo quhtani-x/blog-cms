@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>latest posts</h1>
+{% if posts %}
+  {% for p in posts %}
+  <article class="post-card">
+    <h2><a href="{{ url_for('post', pid=p.id) }}">{{ p.title }}</a></h2>
+    <div class="meta">by {{ p.username }} · {{ p.created }}</div>
+    <!-- short preview of the body -->
+    <p>{{ p.body[:160] }}{% if p.body|length > 160 %}...{% endif %}</p>
+  </article>
+  {% endfor %}
+{% else %}
+  <p class="muted">no posts yet. log in and write one!</p>
+{% endif %}
+{% endblock %}
